@@ -1,0 +1,23 @@
+<h2>Kurzusok</h2>
+
+@if (loadFailed()) {
+  <p role="alert">A kurzusok betöltése sikertelen.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Név</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of courses(); track course.id) {
+        <tr>
+          <td>{{ course.id }}</td>
+          <td>{{ course.name }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+

@@ -1,0 +1,8 @@
+.verify-pg/*
+/.git-backups/
+/zh-angular/node_modules/
+/zh-angular/.angular/
+/zh-angular/dist/
+/zh-angular/.idea/
+/zh-backend/target/
+/zh-backend/.idea/
