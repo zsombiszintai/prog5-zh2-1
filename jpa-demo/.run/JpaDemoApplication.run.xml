@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Library JPA demo" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="hu.mik.pte.prog5.jpa_demo.JpaDemoApplication" />
+    <module name="jpa-demo" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

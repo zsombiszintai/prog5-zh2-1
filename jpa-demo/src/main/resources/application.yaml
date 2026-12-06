@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: jpa-demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library?ApplicationName=library-demo
+    username: library
+    password: library
+    hikari:
+      pool-name: LibraryPool
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: true
+    properties:
+      hibernate.hibernate.format_sql: true
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
+server:
+  port: 8088
