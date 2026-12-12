@@ -5,7 +5,7 @@ import hu.mik.pte.prog5.zh.dto.SaveStudentDTO;
 import hu.mik.pte.prog5.zh.entity.Student;
 import hu.mik.pte.prog5.zh.repository.CourseRepository;
 import hu.mik.pte.prog5.zh.repository.StudentRepository;
-import org.modelmapper.ModelMapper;
+import hu.mik.pte.prog5.zh.mapper.StudentMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,9 +19,9 @@ public class StudentService {
 
     private final CourseRepository courseRepository;
     private final StudentRepository studentRepository;
-    private final ModelMapper mapper;
+    private final StudentMapper mapper;
 
-    public StudentService(CourseRepository courseRepository, StudentRepository studentRepository, ModelMapper mapper) {
+    public StudentService(CourseRepository courseRepository, StudentRepository studentRepository, StudentMapper mapper) {
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.mapper = mapper;
@@ -29,25 +29,25 @@ public class StudentService {
 
     public List<StudentDTO> listAllStudents() {
         return studentRepository.findAll().stream()
-                .map(entity -> mapper.map(entity, StudentDTO.class))
+                .map(mapper::toDto)
                 .toList();
     }
 
     public StudentDTO loadStudent(Long id) {
-        return mapper.map(requireStudent(id), StudentDTO.class);
+        return mapper.toDto(requireStudent(id));
     }
 
     @Transactional
     public StudentDTO createStudent(SaveStudentDTO dto) {
-        Student student = mapper.map(dto, Student.class);
-        return mapper.map(studentRepository.save(student), StudentDTO.class);
+        Student student = mapper.toEntity(dto);
+        return mapper.toDto(studentRepository.save(student));
     }
 
     @Transactional
     public StudentDTO updateStudent(Long id, SaveStudentDTO dto) {
         Student student = requireStudent(id);
-        mapper.map(dto, student);
-        return mapper.map(studentRepository.save(student), StudentDTO.class);
+        mapper.update(dto, student);
+        return mapper.toDto(studentRepository.save(student));
     }
 
     @Transactional

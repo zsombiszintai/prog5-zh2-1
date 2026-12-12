@@ -7,7 +7,8 @@ import hu.mik.pte.prog5.zh.entity.Course;
 import hu.mik.pte.prog5.zh.entity.Student;
 import hu.mik.pte.prog5.zh.repository.CourseRepository;
 import hu.mik.pte.prog5.zh.repository.StudentRepository;
-import org.modelmapper.ModelMapper;
+import hu.mik.pte.prog5.zh.mapper.CourseMapper;
+import hu.mik.pte.prog5.zh.mapper.StudentMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,35 +22,37 @@ public class CourseService {
 
     private final CourseRepository courseRepository;
     private final StudentRepository studentRepository;
-    private final ModelMapper mapper;
+    private final CourseMapper mapper;
+    private final StudentMapper studentMapper;
 
-    public CourseService(CourseRepository courseRepository, StudentRepository studentRepository, ModelMapper mapper) {
+    public CourseService(CourseRepository courseRepository, StudentRepository studentRepository, CourseMapper mapper, StudentMapper studentMapper) {
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.mapper = mapper;
+        this.studentMapper = studentMapper;
     }
 
     public List<CourseDTO> listAllCourses() {
         return courseRepository.findAllByArchivedFalse().stream()
-                .map(entity -> mapper.map(entity, CourseDTO.class))
+                .map(mapper::toDto)
                 .toList();
     }
 
     public CourseDTO loadCourse(Long id) {
-        return mapper.map(requireCourse(id), CourseDTO.class);
+        return mapper.toDto(requireCourse(id));
     }
 
     @Transactional
     public CourseDTO createCourse(SaveCourseDTO dto) {
-        Course course = mapper.map(dto, Course.class);
-        return mapper.map(courseRepository.save(course), CourseDTO.class);
+        Course course = mapper.toEntity(dto);
+        return mapper.toDto(courseRepository.save(course));
     }
 
     @Transactional
     public CourseDTO updateCourse(Long id, SaveCourseDTO dto) {
         Course course = requireCourse(id);
-        mapper.map(dto, course);
-        return mapper.map(courseRepository.save(course), CourseDTO.class);
+        mapper.update(dto, course);
+        return mapper.toDto(courseRepository.save(course));
     }
 
     @Transactional
@@ -61,7 +64,7 @@ public class CourseService {
 
     public List<StudentDTO> listEnrolledStudents(Long courseId) {
         return requireCourse(courseId).getStudents().stream()
-                .map(student -> mapper.map(student, StudentDTO.class))
+                .map(studentMapper::toDto)
                 .toList();
     }
 

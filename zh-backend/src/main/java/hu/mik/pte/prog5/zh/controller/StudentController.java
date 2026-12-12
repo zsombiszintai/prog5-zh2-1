@@ -1,12 +1,11 @@
 package hu.mik.pte.prog5.zh.controller;
 
 import hu.mik.pte.prog5.zh.dto.StudentDTO;
-import hu.mik.pte.prog5.zh.dto.SaveStudentDTO;
 import hu.mik.pte.prog5.zh.service.StudentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.modelmapper.ModelMapper;
+import hu.mik.pte.prog5.zh.mapper.StudentMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,9 +25,9 @@ import java.util.List;
 public class StudentController {
 
     private final StudentService studentService;
-    private final ModelMapper mapper;
+    private final StudentMapper mapper;
 
-    public StudentController(StudentService studentService, ModelMapper mapper) {
+    public StudentController(StudentService studentService, StudentMapper mapper) {
         this.studentService = studentService;
         this.mapper = mapper;
     }
@@ -49,13 +48,13 @@ public class StudentController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create a student")
     public StudentDTO createStudent(@Valid @RequestBody StudentDTO dto) {
-        return studentService.createStudent(mapper.map(dto, SaveStudentDTO.class));
+        return studentService.createStudent(mapper.toSaveDto(dto));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Update a student")
     public StudentDTO editStudent(@PathVariable Long id, @Valid @RequestBody StudentDTO dto) {
-        return studentService.updateStudent(id, mapper.map(dto, SaveStudentDTO.class));
+        return studentService.updateStudent(id, mapper.toSaveDto(dto));
     }
 
     @DeleteMapping("/{id}")
