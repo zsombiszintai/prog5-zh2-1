@@ -8,10 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CourseMapper {
     public CourseDTO toDto(Course course) {
-        CourseDTO dto = new CourseDTO();
-        dto.setId(course.getId());
-        dto.setName(course.getName());
-        return dto;
+        return new CourseDTO(course.getId(), course.getName());
     }
 
     public Course toEntity(SaveCourseDTO dto) {
@@ -21,6 +18,6 @@ public class CourseMapper {
     }
 
     public void update(SaveCourseDTO dto, Course course) {
-        course.setName(dto.getName());
+        course.setName(dto.name());
     }
 }

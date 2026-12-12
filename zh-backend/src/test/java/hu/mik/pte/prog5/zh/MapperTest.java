@@ -13,9 +13,7 @@ class MapperTest {
     @Test
     void renamePreservesCourseState() {
         var mapper = new CourseMapper();
-        var input = new SaveCourseDTO();
-        input.setName("Java");
-        var course = mapper.toEntity(input);
+        var course = mapper.toEntity(new SaveCourseDTO("Java"));
         assertFalse(course.getArchived());
         assertEquals("Java", course.getName());
         course.setId(7L);
@@ -23,11 +21,10 @@ class MapperTest {
         var student = new Student();
         course.getStudents().add(student);
 
-        input.setName("JPA");
-        mapper.update(input, course);
+        mapper.update(new SaveCourseDTO("JPA"), course);
         var result = mapper.toDto(course);
-        assertEquals(7L, result.getId());
-        assertEquals("JPA", result.getName());
+        assertEquals(7L, result.id());
+        assertEquals("JPA", result.name());
         assertTrue(course.getArchived());
         assertTrue(course.getStudents().contains(student));
     }
@@ -35,16 +32,13 @@ class MapperTest {
     @Test
     void studentIdComesFromEntity() {
         var mapper = new StudentMapper();
-        var input = new StudentDTO();
-        input.setId(99L);
-        input.setName("Anna");
-        input.setEmail("anna@example.org");
+        var input = new StudentDTO(99L, "Anna", "anna@example.org");
         var student = mapper.toEntity(mapper.toSaveDto(input));
         assertNull(student.getId());
         student.setId(2L);
         var result = mapper.toDto(student);
-        assertEquals(2L, result.getId());
-        assertEquals(input.getName(), result.getName());
-        assertEquals(input.getEmail(), result.getEmail());
+        assertEquals(2L, result.id());
+        assertEquals(input.name(), result.name());
+        assertEquals(input.email(), result.email());
     }
 }

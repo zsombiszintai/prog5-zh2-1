@@ -8,11 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class StudentMapper {
     public StudentDTO toDto(Student student) {
-        StudentDTO dto = new StudentDTO();
-        dto.setId(student.getId());
-        dto.setName(student.getName());
-        dto.setEmail(student.getEmail());
-        return dto;
+        return new StudentDTO(student.getId(), student.getName(), student.getEmail());
     }
 
     public Student toEntity(SaveStudentDTO dto) {
@@ -22,14 +18,11 @@ public class StudentMapper {
     }
 
     public void update(SaveStudentDTO dto, Student student) {
-        student.setName(dto.getName());
-        student.setEmail(dto.getEmail());
+        student.setName(dto.name());
+        student.setEmail(dto.email());
     }
 
     public SaveStudentDTO toSaveDto(StudentDTO dto) {
-        SaveStudentDTO save = new SaveStudentDTO();
-        save.setName(dto.getName());
-        save.setEmail(dto.getEmail());
-        return save;
+        return new SaveStudentDTO(dto.name(), dto.email());
     }
 }
