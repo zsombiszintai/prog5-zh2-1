@@ -2,22 +2,28 @@
 
 @if (loadFailed()) {
   <p role="alert">A kurzusok betöltése sikertelen.</p>
-} @else {
+} @else if (courses(); as items) {
   <table>
     <thead>
       <tr>
         <th scope="col">ID</th>
         <th scope="col">Név</th>
+        <th scope="col">Hallgatók</th>
       </tr>
     </thead>
     <tbody>
-      @for (course of courses(); track course.id) {
+      @for (course of items; track course.id) {
         <tr>
           <td>{{ course.id }}</td>
           <td>{{ course.name }}</td>
+          <td><a [routerLink]="['/courses', course.id, 'students']">Névsor</a></td>
         </tr>
+      } @empty {
+        <tr><td colspan="3">Nincs aktív kurzus.</td></tr>
       }
     </tbody>
   </table>
+} @else {
+  <p>Kurzusok betöltése…</p>
 }
 

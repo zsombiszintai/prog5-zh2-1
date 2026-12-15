@@ -4,6 +4,23 @@ html, body, app-root {
   display: block;
 }
 
+table {
+  width: 100%;
+  max-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ccd7e2;
+}
+
+th {
+  background: #eaf3fc;
+}
+
 .container {
   padding: 20px;
 }

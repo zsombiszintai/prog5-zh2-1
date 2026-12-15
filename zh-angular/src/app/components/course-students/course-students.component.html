@@ -1,0 +1,27 @@
+<h2>Beiratkozott hallgatók</h2>
+@let students = students$ | async;
+@if (students === 'error') {
+  <p role="alert">A névsor betöltése sikertelen.</p>
+} @else if (students === null) {
+  <p>Névsor betöltése…</p>
+} @else if (students.length === 0) {
+  <p>Erre a kurzusra még senki sem iratkozott be.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Név</th>
+        <th scope="col">E-mail-cím</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of students; track student.id) {
+        <tr>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+<p><a routerLink="/courses">Vissza a kurzusokhoz</a></p>

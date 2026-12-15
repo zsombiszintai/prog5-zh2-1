@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -65,6 +66,8 @@ public class CourseService {
     public List<StudentDTO> listEnrolledStudents(Long courseId) {
         return requireCourse(courseId).getStudents().stream()
                 .map(studentMapper::toDto)
+                .sorted(Comparator.comparing(StudentDTO::name, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(StudentDTO::id))
                 .toList();
     }
 
